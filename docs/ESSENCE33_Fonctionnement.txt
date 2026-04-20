@@ -1,0 +1,82 @@
+ESSENCE33 - Document de fonctionnement
+Version 0.1.1
+Auteur: Max Patissier
+Date: 20 avril 2026
+
+1) Objectif du programme
+ESSENCE33 est un assistant de depart de regate. L'application aide a:
+- Positionner une ligne de depart et des marques de parcours
+- Simuler le bateau en temps reel
+- Evaluer le timing d'approche de la ligne
+- Visualiser les conditions vent/courant/houle/pression
+
+2) Architecture
+- Frontend: React + Vite + Leaflet + Zustand
+- Backend: Express + Socket.IO
+- Shared: types et fonctions metier communes
+
+Le backend publie un snapshot en continu (etat bateau, ligne, meteo, metriques).
+Le frontend ecoute ces donnees et met a jour l'interface en temps reel.
+
+3) Fonctionnalites principales
+3.1 Carte et marques
+- 2 bouees comite definissent la ligne de depart
+- 3 bouees de parcours peuvent etre placees
+- Les bouees sont drag-and-drop pour un ajustement rapide
+
+3.2 Simulation bateau
+- Reglage de la vitesse et du cap
+- Lancer / Pause de la simulation
+- Positionnement manuel du bateau par clic carte
+- Pre-positionnement avant depart a 2, 5 ou 10 minutes
+
+3.3 Metriques de depart
+- Distance a la ligne
+- Temps estime vers la ligne
+- Temps restant avant depart
+- Delta avance/retard
+- ETA initiale vers la ligne (point de reference au demarrage)
+
+3.4 Meteo et courant
+- Donnees Open-Meteo (sans cle API)
+- Vent, pression, houle, courant
+- Affichage local + couche cartographique de vecteurs
+
+3.5 Instruments "regate"
+- Jauge de vitesse bateau (nd)
+- Jauge de vent (nd et m/s)
+- Rose des vents avec direction instantanee
+
+4) Flux d'utilisation recommande
+1. Ouvrir l'application
+2. Positionner Comite A / Comite B
+3. Positionner les bouees de parcours
+4. Choisir un pre-positionnement 2/5/10 min et appliquer
+5. Ajuster vitesse et cap
+6. Lire les metriques de timing et corriger la trajectoire
+
+5) Version et pied de page
+Le pied de page affiche:
+- Copyright: Max Patissier 2026
+- Version de l'application
+
+La version est geree via frontend/package.json.
+
+6) Lancement local
+Prerequis:
+- Node.js 20+
+- npm 10+
+
+Commandes:
+- npm install
+- npm run dev
+
+Services:
+- Frontend: http://localhost:5173
+- Backend: http://localhost:4000
+
+7) Limites et evolutions possibles
+- Integrer polaires bateau
+- Ajouter time-to-burn avance
+- Ajouter ghost boat et laylines
+- Brancher des fichiers GRIB externes

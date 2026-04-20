@@ -1,0 +1,36 @@
+{
+  "startLine": {
+    "committeeBoatA": {
+      "lat": 43.5826,
+      "lon": 7.1277
+    },
+    "committeeBoatB": {
+      "lat": 43.5822,
+      "lon": 7.1312
+    },
+    "courseBuoys": [
+      {
+        "lat": 43.5841,
+        "lon": 7.1342
+      },
+      {
+        "lat": 43.5862,
+        "lon": 7.1388
+      },
+      {
+        "lat": 43.5791,
+        "lon": 7.1411
+      }
+    ],
+    "finishBuoys": [
+      {
+        "lat": 43.5816,
+        "lon": 7.1268
+      },
+      {
+        "lat": 43.5813,
+        "lon": 7.1296
+      }
+    ]
+  }
+}
